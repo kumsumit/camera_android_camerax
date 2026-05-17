@@ -15,7 +15,7 @@ plugins {
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.fromTarget(JavaVersion.VERSION_17.toString())
+        jvmTarget = JvmTarget.fromTarget(JavaVersion.VERSION_21.toString())
     }
 }
 
