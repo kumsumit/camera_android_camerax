@@ -1,12 +1,14 @@
+import com.android.build.api.dsl.LibraryExtension
+import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
-group = "io.flutter.plugins.camerax"
-version = "1.0"
 
 plugins {
     id("com.android.library")
     kotlin("android")
 }
+
+group = "io.flutter.plugins.camerax"
+version = "1.0"
 
 repositories {
     google()
@@ -19,10 +21,10 @@ kotlin {
     }
 }
 
-android {
+extensions.configure<LibraryExtension>("android") {
+
     namespace = "io.flutter.plugins.camerax"
 
-    // Stable SDK
     compileSdk = 37
 
     compileOptions {
@@ -32,6 +34,7 @@ android {
 
     defaultConfig {
         minSdk = 24
+
         testInstrumentationRunner =
             "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -40,24 +43,6 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
-
-            all {
-                outputs.upToDateWhen { false }
-
-                testLogging {
-                    events(
-                        "passed",
-                        "skipped",
-                        "failed",
-                        "standardOut",
-                        "standardError"
-                    )
-
-                    showStandardStreams = true
-                }
-
-                jvmArgs("-Xmx1G")
-            }
         }
     }
 
@@ -65,17 +50,37 @@ android {
         checkAllWarnings = true
         warningsAsErrors = true
 
-        disable.addAll(
-            setOf(
-                "AndroidGradlePluginVersion",
-                "GradleDependency",
-                "InvalidPackage",
-                "NewerVersionAvailable"
-            )
+        disable += setOf(
+            "AndroidGradlePluginVersion",
+            "GradleDependency",
+            "InvalidPackage",
+            "NewerVersionAvailable"
         )
 
         baseline = file("lint-baseline.xml")
     }
+}
+
+/**
+ * Configure all JVM test tasks
+ */
+tasks.withType<Test>().configureEach {
+
+    outputs.upToDateWhen { false }
+
+    testLogging {
+        events(
+            org.gradle.api.tasks.testing.logging.TestLogEvent.PASSED,
+            org.gradle.api.tasks.testing.logging.TestLogEvent.SKIPPED,
+            org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED,
+            org.gradle.api.tasks.testing.logging.TestLogEvent.STANDARD_OUT,
+            org.gradle.api.tasks.testing.logging.TestLogEvent.STANDARD_ERROR
+        )
+
+        showStandardStreams = true
+    }
+
+    jvmArgs("-Xmx1G")
 }
 
 dependencies {
@@ -90,9 +95,11 @@ dependencies {
     implementation("com.google.guava:guava:33.5.0-android")
 
     testImplementation("junit:junit:4.13.2")
+
     testImplementation("org.mockito:mockito-core:5.23.0")
     testImplementation("org.mockito:mockito-inline:5.2.0")
 
     testImplementation("androidx.test:core:1.7.0")
+
     testImplementation("org.robolectric:robolectric:4.16")
 }
