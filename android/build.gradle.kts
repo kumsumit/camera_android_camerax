@@ -1,10 +1,8 @@
 import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.tasks.testing.Test
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.library")
-    kotlin("android")
 }
 
 group = "io.flutter.plugins.camerax"
@@ -15,11 +13,6 @@ repositories {
     mavenCentral()
 }
 
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_21)
-    }
-}
 
 extensions.configure<LibraryExtension>("android") {
 
