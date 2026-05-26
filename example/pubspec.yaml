@@ -3,13 +3,8 @@ description: Demonstrates how to use the camera_android_camerax plugin.
 publish_to: 'none'
 
 environment:
-<<<<<<< HEAD
   sdk: ^3.11.0
   flutter: ">=3.41.0"
-=======
-  sdk: ^3.10.0
-  flutter: ">=3.38.0"
->>>>>>> refs/remotes/origin/main
 
 dependencies:
   camera_android_camerax:
