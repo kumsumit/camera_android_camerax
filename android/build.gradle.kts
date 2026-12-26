@@ -86,6 +86,8 @@ dependencies {
     implementation("androidx.camera:camera-video:$cameraxVersion")
 
     implementation("com.google.guava:guava:33.5.0-android")
+    // Referenced by camera-core's type annotations, so javac needs it to compile.
+    implementation("androidx.concurrent:concurrent-futures:1.3.0")
 
     testImplementation("junit:junit:4.13.2")
 

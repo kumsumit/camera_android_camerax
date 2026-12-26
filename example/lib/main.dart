@@ -242,8 +242,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                       // either with Image.network or Image.memory after loading the image
                       // bytes to memory.
                       kIsWeb
-                          ? Image.network(imageFile!.path)
-                          : Image.file(File(imageFile!.path)))
+                          ? Image.network(imageFile!.uri)
+                          : Image.file(File((imageFile! as FileSystemXFile).path)))
                     : Container(
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.pink),
@@ -723,7 +723,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           videoController = null;
         });
         if (file != null) {
-          showInSnackBar('Picture saved to ${file.path}');
+          showInSnackBar('Picture saved to ${file.uri}');
         }
       }
     });
@@ -826,7 +826,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
         setState(() {});
       }
       if (file != null) {
-        showInSnackBar('Video recorded to ${file.path}');
+        showInSnackBar('Video recorded to ${file.uri}');
         videoFile = file;
         _startVideoPlayer();
       }
@@ -997,8 +997,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     }
 
     final vController = kIsWeb
-        ? VideoPlayerController.networkUrl(Uri.parse(videoFile!.path))
-        : VideoPlayerController.file(File(videoFile!.path));
+        ? VideoPlayerController.networkUrl(Uri.parse(videoFile!.uri))
+        : VideoPlayerController.file(File((videoFile! as FileSystemXFile).path));
 
     videoPlayerListener = () {
       if (videoController != null) {
